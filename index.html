@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="zh-CN">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>OverGrow — your Mac grows grass when you forget to look away</title>
-<meta name="description" content="OverGrow is a quiet macOS menu bar app. When you've been staring too long, grass grows along the edges of your desktop. Look away for twenty seconds and it fades back.">
+<title>OverGrow — 盯屏太久，桌面悄悄长出草</title>
+<meta name="description" content="OverGrow 是一个安静的 macOS 菜单栏小工具。连续用屏 20 分钟，草会沿桌面边缘长起来；抬头 20 秒，它就退去。">
 <style>
   :root {
     --paper: #f6f4ee;
@@ -22,17 +22,23 @@
     font: 16px/1.65 -apple-system, "Helvetica Neue", "PingFang SC", sans-serif;
     -webkit-font-smoothing: antialiased;
   }
-  h1, h2, h3, .brand { font-family: Georgia, "Times New Roman", serif; font-weight: 600; letter-spacing: -0.01em; }
+  h1, h2, h3, .brand { font-family: Georgia, "PingFang SC", "Times New Roman", serif; font-weight: 600; letter-spacing: -0.01em; }
   .wrap { max-width: 960px; margin: 0 auto; padding: 0 24px; }
   header { padding: 22px 0; border-bottom: 1px solid var(--line); }
-  header .wrap { display: flex; align-items: baseline; justify-content: space-between; }
+  header .wrap { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
   .brand { font-size: 22px; }
   .brand span { color: var(--leaf); }
   nav a { color: var(--soft); text-decoration: none; margin-left: 22px; font-size: 14.5px; }
   nav a:hover { color: var(--ink); }
-  .hero { padding: 72px 0 40px; }
-  .hero h1 { font-size: 40px; line-height: 1.2; max-width: 640px; }
-  .hero p { margin-top: 18px; font-size: 18px; color: var(--soft); max-width: 560px; }
+  /* 语言切换 */
+  .langbar { display:flex; gap:6px; }
+  .langbar button { background:none; border:1px solid var(--line); border-radius:8px; padding:5px 12px;
+                    font-size:13px; color:var(--soft); cursor:pointer; font-family:inherit; }
+  .langbar button.active { background:var(--leaf); border-color:var(--leaf); color:#fff; }
+  .hero { padding: 56px 0 40px; }
+  .hero h1 { font-size: 40px; line-height: 1.2; max-width: 720px; }
+  .hero p { margin-top: 18px; font-size: 18px; color: var(--soft); max-width: 620px; }
+  .hero .lead { color: var(--ink); }
   .cta { margin-top: 28px; display: flex; gap: 14px; align-items: center; flex-wrap: wrap; }
   .btn {
     display: inline-block; padding: 11px 22px; border-radius: 10px;
@@ -40,7 +46,7 @@
   }
   .btn:hover { background: var(--leaf-dark); }
   .note { font-size: 13px; color: var(--soft); }
-  .shot { margin: 44px 0 0; }
+  .shot { margin: 32px 0 0; }
   .shot img { width: 100%; display: block; border-radius: 14px; border: 1px solid var(--line); }
   .shot figcaption { margin-top: 10px; font-size: 13px; color: var(--soft); text-align: center; }
   section { padding: 56px 0; border-top: 1px solid var(--line); }
@@ -73,10 +79,11 @@
   .community a { color: var(--leaf-dark); }
   footer { padding: 30px 0 60px; color: var(--soft); font-size: 13.5px; }
   footer a { color: var(--soft); }
+  [data-lang][hidden] { display: none !important; }
   @media (max-width: 720px) {
     .steps, .duo { grid-template-columns: 1fr; }
     .rules { grid-template-columns: 1fr; }
-    .hero h1 { font-size: 30px; }
+    .hero h1 { font-size: 28px; }
   }
 </style>
 </head>
@@ -85,24 +92,140 @@
 <header>
   <div class="wrap">
     <div class="brand">Over<span>Grow</span></div>
-    <nav>
-      <a href="#how">How it works</a>
-      <a href="#worlds">Worlds</a>
-      <a href="themes.html">Themes</a>
-      <a href="studio.html">Theme Studio</a>
-      <a href="#buy">Buy</a>
-    </nav>
+    <div style="display:flex;align-items:center;gap:18px;flex-wrap:wrap">
+      <nav>
+        <a href="#how-zh" data-nav="how">怎么工作</a>
+        <a href="#worlds-zh" data-nav="worlds">世界</a>
+        <a href="themes.html" data-i18n="navThemes">主题</a>
+        <a href="studio.html" data-i18n="navStudio">主题工坊</a>
+        <a href="#buy-zh" data-nav="buy">价格</a>
+      </nav>
+      <div class="langbar">
+        <button id="btn-zh" class="active" onclick="setLang('zh')">中文</button>
+        <button id="btn-en" onclick="setLang('en')">English</button>
+      </div>
+    </div>
   </div>
 </header>
 
 <div class="wrap">
+
+<!-- ============ 中文版 ============ -->
+<div data-lang="zh">
+
+  <div class="hero">
+    <h1>盯着屏幕太久，桌面悄悄长出草来。</h1>
+    <p class="lead">OverGrow 是一个安静的 macOS 菜单栏小工具：连续用屏 20 分钟，草、雪或花瓣会沿桌面边缘长起来，但绝不挡住你的工作区。抬头 20 秒，它就退去。</p>
+    <p>没有弹窗、不读屏幕内容、不联网。护眼的道理你可能都知道——它把这件事变成看得见的东西。</p>
+    <div class="cta">
+      <a class="btn" href="#buy-zh" id="mas-link-zh">即将上线 Mac App Store</a>
+      <span class="note">macOS 13+ · 免费开始 · 一次买断，无订阅</span>
+    </div>
+    <figure class="shot">
+      <img src="assets/shot-edge-zh.png" alt="OverGrow：盯着屏幕太久，草从桌面边缘长进来">
+      <figcaption>午后窗台——内置世界之一。屏幕中央永远保持干净。</figcaption>
+    </figure>
+  </div>
+
+  <section id="how-zh">
+    <h2>怎么工作</h2>
+    <p class="lede">20-20-20 法则：每 20 分钟，看 20 英尺外的地方 20 秒。人人都知道，没人做得到。OverGrow 把它变成看得见的东西。</p>
+    <div class="steps">
+      <div class="step"><span class="n">1</span>
+        <h3>你工作</h3>
+        <p>菜单栏里一个安静的计时器在数你的用屏时间。没有弹窗、没有唠叨，什么都不动。</p>
+      </div>
+      <div class="step"><span class="n">2</span>
+        <h3>边缘长起来</h3>
+        <p>草从屏幕边缘钻进来。盯得越久，长得越野——窗台的光会暗下去，夜里萤火虫会爬满边框。</p>
+      </div>
+      <div class="step"><span class="n">3</span>
+        <h3>你抬头</h3>
+        <p>真的休息 20 秒，风就把边缘吹干净。按 ESC 跳过也行，但会记一笔欠账：下次长得更快。你的一周收进园子里——一页纸，没有连胜要维护。</p>
+      </div>
+    </div>
+    <figure class="shot">
+      <img src="assets/shot-look-away.png" alt="OverGrow 休息界面与 20 秒倒计时" style="max-width:640px;margin:36px auto 0">
+      <figcaption>20 秒，是真的离开屏幕。任何键盘或鼠标输入都会重数——盯着倒计时看不算。</figcaption>
+    </figure>
+    <div class="rules">
+      <div class="rule"><b>绝不碍事。</b>元素最多只占屏幕边缘外侧 12%，中央区域是设计上禁止的，不是设置项。</div>
+      <div class="rule"><b>零权限。</b>不要辅助功能、不要录屏、不要输入监控。它只是计时，仅此而已。</div>
+      <div class="rule"><b>零联网。</b>没有账号、没有统计、没有遥测。你的数据只留在你的 Mac 上。</div>
+      <div class="rule"><b>省电。</b>画面静止时完全停止绘制——零重绘、零 GPU 开销。</div>
+    </div>
+  </section>
+
+  <section id="worlds-zh">
+    <h2>世界</h2>
+    <p class="lede">每个世界都是完整的桌面场景——配色、天气、小动物和休息画面全都配套。两个内置世界免费。你也可以用 <code>.overgrowpack</code> 自己种一个：就是一包 JSON 和图片，不用写代码。</p>
+    <figure class="shot" style="margin-top:0">
+      <img src="assets/shot-two-worlds.png" alt="午后窗台与霓虹漂流两个内置世界">
+      <figcaption>两片天空可以长草——白天的午后窗台，午夜后的霓虹漂流。</figcaption>
+    </figure>
+    <div class="duo" style="margin-top:16px">
+      <div class="world"><img src="assets/shot-settings.png" alt="OverGrow 设置里的世界页"><div class="cap"><b>两个内置世界</b><span>切换、调校、休息——两个都免费，计时器背后没有藏着收费项。</span></div></div>
+      <div class="world"><img src="assets/shot-garden.png" alt="园子面板：本周统计、收获架、成长阶段"><div class="cap"><b>园子</b><span>盯了多久、抬头几次、跳过几回——一周一页，看得见。</span></div></div>
+    </div>
+  </section>
+
+  <section id="community-zh">
+    <h2>和社区一起做</h2>
+    <p class="lede">世界是开放构建的。在<a href="themes.html" style="color:var(--leaf-dark)">画廊</a>里逛社区主题，或用浏览器里的<a href="studio.html" style="color:var(--leaf-dark)">主题工坊</a>自己设计——不用写代码，不用注册账号。</p>
+    <div class="community">
+      <p><b>主题仓库：</b> <a href="https://github.com/LoxoTechIO/OverGrow-Theme" id="gh-link-zh">github.com/LoxoTechIO/OverGrow-Theme</a></p>
+      <p style="margin-top:10px">提交你自己做的世界，如果被选进画廊，你会得到永久署名和一份免费的 OverGrow。画廊里的任何主题，双击它的 <code>.overgrowpack</code> 文件就能装。</p>
+    </div>
+  </section>
+
+  <section id="buy-zh">
+    <h2>价格</h2>
+    <p class="lede">计时器——真正帮你眼睛的那部分——永远免费，没有限制。Pro 是一次买断，不是订阅。</p>
+    <table>
+      <tr><th></th><th>免费</th><th>Pro · 一次买断</th></tr>
+      <tr><td>休息计时、盯屏记录、每周园子</td><td class="free">全部包含</td><td class="free">全部包含</td></tr>
+      <tr><td>两个官方世界（窗台 &amp; 霓虹）</td><td class="free">包含</td><td class="free">包含</td></tr>
+      <tr><td>导入自己的世界（<code>.overgrowpack</code>）</td><td>—</td><td class="free">解锁</td></tr>
+      <tr><td>低调模式（蔓延只留在菜单栏）</td><td>—</td><td class="free">解锁</td></tr>
+      <tr><td>价格</td><td class="price free">免费</td><td class="price">¥68 · 一次买断，非订阅</td></tr>
+    </table>
+  </section>
+
+  <section id="faq-zh">
+    <h2>常见问题</h2>
+    <dl class="faq">
+      <dt>会挡住我正在做的事吗？</dt>
+      <dd>不会。硬性限制让所有元素只出现在屏幕边缘外侧 12% 的范围内，中央区域永远干净——而且没法改成不干净。</dd>
+      <dt>跳过休息会怎样？</dt>
+      <dd>按 ESC 可以退出，但跳过会被记下来——草会长得更快，每周园子也会显示给你看。看得见的压力，看不见的愧疚。</dd>
+      <dt>费电吗？</dt>
+      <dd>它是被设计成最安静的那个进程。画面静止时完全停止绘制；用电池时摇曳动画自动暂停。你也可以随时在 设置 → 节奏 里关掉。</dd>
+      <dt>需要什么权限吗？</dt>
+      <dd>都不需要。它读取系统空闲时间和前台 App 的名字——这两项不需要辅助功能或录屏权限就能拿到。</dd>
+      <dt>会把我的数据传出去吗？</dt>
+      <dd>不会。没有账号、没有统计、完全不联网。你随时可以把历史导出成 JSON。</dd>
+      <dt>这是医疗产品吗？</dt>
+      <dd>不是。OverGrow 是休息提醒工具，不诊断、不治疗、不预防任何眼部疾病——那需要去看眼科医生。</dd>
+    </dl>
+  </section>
+
+  <footer>
+    <p>OverGrow · 写给所有盯屏的人。联系：<a href="mailto:nil0919@qq.com">nil0919@qq.com</a></p>
+    <p style="margin-top:6px">隐私一句话：OverGrow 什么都不收集、什么都不连接，所有数据只存在你的 Mac 上。</p>
+  </footer>
+
+</div>
+
+<!-- ============ English version ============ -->
+<div data-lang="en" hidden>
+
   <div class="hero">
     <h1>When you stare too long, your desktop quietly grows grass.</h1>
-    <p>OverGrow lives in your Mac's menu bar. Watch the screen for twenty minutes and grass
+    <p class="lead">OverGrow lives in your Mac's menu bar. Watch the screen for twenty minutes and grass
        creeps in along the edges — never over your work. Look away for twenty seconds and it fades back.
        That's the whole trick, and it works.</p>
     <div class="cta">
-      <a class="btn" href="#buy" id="mas-link">Coming soon — launching on the Mac App Store</a>
+      <a class="btn" href="#buy-en" id="mas-link">Coming soon — launching on the Mac App Store</a>
       <span class="note">macOS 13+ · Free to start · One-time upgrade, no subscription</span>
     </div>
     <figure class="shot">
@@ -111,7 +234,7 @@
     </figure>
   </div>
 
-  <section id="how">
+  <section id="how-en">
     <h2>How it works</h2>
     <p class="lede">The 20-20-20 rule says: every 20 minutes, look at something 20 feet away for 20 seconds.
        Everyone knows it; nobody does it. OverGrow turns it into something you can see.</p>
@@ -141,7 +264,7 @@
     </div>
   </section>
 
-  <section id="worlds">
+  <section id="worlds-en">
     <h2>Worlds</h2>
     <p class="lede">Each world is a complete desktop scene — palette, weather, wildlife and rest screen all match.
        Two come with the app, free. You can also grow your own with a <code>.overgrowpack</code>: a folder of
@@ -156,18 +279,18 @@
     </div>
   </section>
 
-  <section id="community">
+  <section id="community-en">
     <h2>Made with the community</h2>
     <p class="lede">Worlds are built in the open. Browse community themes in the <a href="themes.html" style="color:var(--leaf-dark)">gallery</a>,
        or design your own in the browser with the <a href="studio.html" style="color:var(--leaf-dark)">Theme Studio</a> — no code, no account needed.</p>
     <div class="community">
-      <p><b>Theme repo:</b> <a href="https://github.com/LoxoTechIO/OverGrow-Theme" id="gh-link">github.com/LoxoTechIO/OverGrow-Theme</a></p>
+      <p><b>Theme repo:</b> <a href="https://github.com/LoxoTechIO/OverGrow-Theme">github.com/LoxoTechIO/OverGrow-Theme</a></p>
       <p style="margin-top:10px">Submit a world you made and, if it's picked for the gallery, you get permanent credit plus a free copy of OverGrow.
          Install anything from the gallery by double-clicking its <code>.overgrowpack</code> file.</p>
     </div>
   </section>
 
-  <section id="buy">
+  <section id="buy-en">
     <h2>Buy</h2>
     <p class="lede">The timer — the part that actually helps your eyes — is free forever, with no limits.
        Pro is one purchase, not a subscription.</p>
@@ -181,7 +304,7 @@
     </table>
   </section>
 
-  <section id="faq">
+  <section id="faq-en">
     <h2>Questions</h2>
     <dl class="faq">
       <dt>Will it cover what I'm working on?</dt>
@@ -200,12 +323,41 @@
   </section>
 
   <footer>
-    <div class="wrap" style="padding:0">
-      <p>OverGrow · made for people who stare. Contact: <a href="mailto:nil0919@qq.com" id="mail-link">nil0919@qq.com</a></p>
-      <p style="margin-top:6px">Privacy in one line: OverGrow collects nothing, connects to nothing, and stores everything on your Mac.</p>
-    </div>
+    <p>OverGrow · made for people who stare. Contact: <a href="mailto:nil0919@qq.com">nil0919@qq.com</a></p>
+    <p style="margin-top:6px">Privacy in one line: OverGrow collects nothing, connects to nothing, and stores everything on your Mac.</p>
   </footer>
+
 </div>
 
+</div>
+
+<script>
+var I18N = {
+  zh: { navHow:'怎么工作', navWorlds:'世界', navThemes:'主题', navStudio:'主题工坊', navBuy:'价格' },
+  en: { navHow:'How it works', navWorlds:'Worlds', navThemes:'Themes', navStudio:'Theme Studio', navBuy:'Buy' }
+};
+function setLang(lang) {
+  var blocks = document.querySelectorAll('[data-lang]');
+  blocks.forEach(function(b){ b.hidden = (b.getAttribute('data-lang') !== lang); });
+  var bz = document.getElementById('btn-zh'), be = document.getElementById('btn-en');
+  if (lang === 'en') { bz.classList.remove('active'); be.classList.add('active'); }
+  else { be.classList.remove('active'); bz.classList.add('active'); }
+  document.documentElement.lang = (lang === 'en') ? 'en' : 'zh-CN';
+  document.title = (lang === 'en')
+    ? 'OverGrow — your Mac grows grass when you forget to look away'
+    : 'OverGrow — 盯屏太久，桌面悄悄长出草';
+  document.querySelectorAll('[data-i18n]').forEach(function(el){
+    var k = el.getAttribute('data-i18n');
+    if (I18N[lang] && I18N[lang][k]) el.textContent = I18N[lang][k];
+  });
+  // 导航锚点跟着语言走（英/中两套 section id 不同）
+  var suffix = (lang === 'en') ? '-en' : '-zh';
+  document.querySelectorAll('[data-nav]').forEach(function(el){
+    el.setAttribute('href', '#' + el.getAttribute('data-nav') + suffix);
+  });
+  try { localStorage.setItem('og-lang', lang); } catch (e) {}
+}
+try { if (localStorage.getItem('og-lang') === 'en') setLang('en'); } catch (e) {}
+</script>
 </body>
 </html>
